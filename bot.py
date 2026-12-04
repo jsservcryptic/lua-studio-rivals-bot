@@ -8,7 +8,12 @@ from flask import Flask
 intents = discord.Intents.default()
 bot = commands.Bot(command_prefix="!", intents=intents)
 
-YOUR_ID = 1407065909654323303
+OWNER_IDS = {1407065909654323303, 1486741097169424427}
+
+async def check_owner(interaction: discord.Interaction) -> bool:
+    if interaction.user.id in OWNER_IDS:
+        return True
+    return await bot.is_owner(interaction.user)
 
 SCRIPTS = {
     "duels": {
@@ -115,7 +120,7 @@ async def slash_add(
     desc: str,
     loadstring: str,
 ):
-    if interaction.user.id != YOUR_ID:
+    if not await check_owner(interaction):
         await interaction.response.send_message("Only the bot owner can use `/add`.", ephemeral=True)
         return
 
@@ -147,7 +152,7 @@ async def slash_add(
 @app_commands.describe(key="Exact script key to remove (e.g. duels, lagger)")
 @app_commands.autocomplete(key=script_autocomplete)
 async def slash_delete(interaction: discord.Interaction, key: str):
-    if interaction.user.id != YOUR_ID:
+    if not await check_owner(interaction):
         await interaction.response.send_message("Only the bot owner can use `/delete`.", ephemeral=True)
         return
 
