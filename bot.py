@@ -74,7 +74,7 @@ async def script_autocomplete(
     return choices[:25]
 
 @bot.tree.command(name="add", description="Add a new script to the bot (Owner only)")
-@app.commands.describe(
+@app_commands.describe(
     key="Short lookup keyword (e.g. speed, desync)",
     name="Display title (e.g. LUA STUDIO-SPEED)",
     desc="Short description shown in /list and /find",
@@ -111,8 +111,8 @@ async def slash_add(
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 @bot.tree.command(name="delete", description="Delete a script from the bot (Owner only)")
-@app.commands.describe(key="Exact script key to remove (e.g. duels, lagger)")
-@app.commands.autocomplete(key=script_autocomplete)
+@app_commands.describe(key="Exact script key to remove (e.g. duels, lagger)")
+@app_commands.autocomplete(key=script_autocomplete)
 async def slash_delete(interaction: discord.Interaction, key: str):
     if interaction.user.id != YOUR_ID:
         await interaction.response.send_message("Only the bot owner can use `/delete`.", ephemeral=True)
@@ -136,8 +136,8 @@ async def slash_delete(interaction: discord.Interaction, key: str):
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 @bot.tree.command(name="find", description="Find a script and get its Mobile and PC loadstrings")
-@app.commands.describe(name="Script name or keyword (e.g. duels, antibat, lagger)")
-@app.commands.autocomplete(name=script_autocomplete)
+@app_commands.describe(name="Script name or keyword (e.g. duels, antibat, lagger)")
+@app_commands.autocomplete(name=script_autocomplete)
 async def slash_find(interaction: discord.Interaction, name: str):
     q = name.strip().lower()
     matched = None
